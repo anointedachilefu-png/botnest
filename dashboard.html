@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — BotNest</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101828;--muted:#667085;--line:#eaecf0;--blue:#175cd3;--bg:#fcfcfd}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em}.logo i{font-style:normal;color:var(--blue)}
+.links a{margin-left:26px;color:#344054;font-size:15px;font-weight:500}
+main{padding:56px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+h1{font-size:36px;letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;font-size:17px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:12px 14px;border:1px solid #d0d5dd;border-radius:8px;font-size:15px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;border:1px solid var(--ink);cursor:pointer;font-size:15px;margin-top:24px;width:100%;text-align:center}
+.side h3{margin:0 0 10px;font-size:17px}
+.side p,.side li{color:var(--muted);font-size:15px}
+ol{padding-left:20px;margin:0}
+code{background:#f2f4f7;padding:2px 6px;border-radius:4px;font-size:13px}
+.status{display:none;border:1px solid #a6f4c5;background:#ecfdf3;color:#027a48;border-radius:10px;padding:14px 16px;margin-top:18px;font-size:15px}
+@media(max-width:820px){main{grid-template-columns:1fr}.links a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">Bot<i>Nest</i></a>
+<div class="links"><a href="index.html#bots">Bots</a><a href="index.html#how">How it works</a><a href="index.html">Home</a></div>
+</nav></div></header>
+
+<main class="wrap">
+<div>
+<h1>Connect your bot</h1>
+<p class="sub">Use this after your payment is approved. Paste your token and we connect your bot.</p>
+<div class="panel">
+<label>Bot type</label>
+<select id="type">
+<option>TikTok downloader bot</option>
+<option>Anonymous message bot</option>
+<option>Premium and Stars shop bot</option>
+</select>
+
+<label>Your Telegram username</label>
+<input id="username" placeholder="@yourname">
+
+<label>Your Telegram ID</label>
+<input id="tgid" placeholder="Example: 123456789">
+<div class="hint">Send /start to @userinfobot on Telegram to see your ID.</div>
+
+<label>Bot token from BotFather</label>
+<input id="token" placeholder="123456789:AA...">
+<div class="hint">Keep this private. Only paste it here after payment approval.</div>
+
+<button class="btn" onclick="connectBot()">Connect my bot</button>
+<div class="status" id="status">Details ready. Telegram will open, press send there to submit.</div>
+</div>
+</div>
+
+<div class="panel side">
+<h3>How to get your token</h3>
+<ol>
+<li>Open <b>@BotFather</b> on Telegram</li>
+<li>Send <code>/newbot</code></li>
+<li>Write your bot name</li>
+<li>Write a username ending with <code>bot</code></li>
+<li>Copy the token BotFather sends</li>
+<li>Paste it on this page</li>
+</ol>
+<br>
+<h3>After you submit</h3>
+<p>Your bot is connected and tested. You will get a Telegram message when it is live, with your bot link ready to share.</p>
+<p>Need help? <a href="https://t.me/anointedhubbot" style="color:#175cd3;font-weight:600">@anointedhubbot</a></p>
+</div>
+</main>
+
+<script>
+function connectBot(){
+ let type=document.getElementById("type").value;
+ let username=document.getElementById("username").value.trim();
+ let tgid=document.getElementById("tgid").value.trim();
+ let token=document.getElementById("token").value.trim();
+ if(!username||!tgid||!token){alert("Fill username, Telegram ID and bot token first.");return}
+ if(!token.includes(":")){alert("That token does not look correct. Copy the full token from BotFather.");return}
+ document.getElementById("status").style.display="block";
+ let msg=encodeURIComponent("BOTNEST CONNECT\nBot: "+type+"\nUsername: "+username+"\nTelegram ID: "+tgid+"\nToken: "+token);
+ window.open("https://t.me/anointedhubbot?text="+msg,"_blank");
+}
+</script>
+</body>
+</html>
