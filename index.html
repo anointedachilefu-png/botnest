@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOTNEST by ANOINTEDHUB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#05081f;color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:24px;font-weight:900}.logo span{color:#38bdf8}
+.btn{background:#168bff;color:#fff;border:0;padding:13px 18px;border-radius:12px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.hero{text-align:center;padding:55px 10px}
+.hero h1{font-size:44px;line-height:1.1;margin:10px 0}
+.hero p{color:#cbd5e1;font-size:18px;max-width:650px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:25px 0}
+.card{background:#101736;border:1px solid #1e3a5f;border-radius:18px;padding:20px}
+.card h3{margin:8px 0}.card p{color:#cbd5e1;line-height:1.5}
+.price{font-size:28px;font-weight:900;color:#38bdf8}
+.icon{font-size:38px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#0b1230;border-radius:14px;padding:16px;color:#cbd5e1}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px}
+.box{background:#101736;border-radius:18px;padding:22px;max-width:430px;width:100%}
+.spoiler{background:#1e293b;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;filter:blur(5px)}
+.spoiler.show{filter:none}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#05081f;color:#fff;margin:8px 0}
+footer{text-align:center;color:#94a3b8;padding:30px}
+@media(max-width:600px){.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">BOT<span>NEST</span></div><a class="btn" href="#bots">Get My Bot</a></nav>
+
+<section class="hero">
+<div>🤖 by ANOINTEDHUB</div>
+<h1>Rent Your Own Telegram Bot in 1 Minute</h1>
+<p>No code. Choose a ready-made bot, pay, paste your bot token, and your bot goes live.</p>
+<br><a class="btn" href="#bots">Choose Bot 👇</a>
+</section>
+
+<h2 id="bots">Choose Your Bot</h2>
+<div class="grid">
+<div class="card"><div class="icon">⬇️</div><h3>TikTok Downloader Bot</h3><p>Users paste TikTok link and download video without watermark. Free limit, referral and upgrade inside.</p><div class="price">₦5,000<small>/month</small></div><br><button class="btn" onclick="chooseBot('TikTok Downloader Bot')">Rent This Bot</button></div>
+
+<div class="card"><div class="icon">🤫</div><h3>Anonymous Message Bot</h3><p>Create secret link and receive anonymous messages. Inbox, my links and reply inside.</p><div class="price">₦5,000<small>/month</small></div><br><button class="btn" onclick="chooseBot('Anonymous Message Bot')">Rent This Bot</button></div>
+
+<div class="card"><div class="icon">💎</div><h3>Premium & Stars Shop Bot</h3><p>Sell Telegram Premium and Stars with Naira and USDT payment, receipt and support inside.</p><div class="price">₦5,000<small>/month</small></div><br><button class="btn" onclick="chooseBot('Premium and Stars Shop Bot')">Rent This Bot</button></div>
+</div>
+
+<h2>How It Works</h2>
+<div class="steps">
+<div class="step"><b>1. Choose bot</b><br>Pick template wey you want.</div>
+<div class="step"><b>2. Pay ₦5,000</b><br>Transfer and send receipt.</div>
+<div class="step"><b>3. Paste token</b><br>Create bot on BotFather, paste token.</div>
+<div class="step"><b>4. Bot goes live</b><br>Share your bot link and start.</div>
+</div>
+
+<footer>BOTNEST by ANOINTEDHUB<br>Support: @anointedhubbot</footer>
+</div>
+
+<div class="modal" id="modal">
+<div class="box">
+<h2 id="botName"></h2>
+<p><b>₦5,000 / month</b></p>
+<p>Tap to reveal account 👇</p>
+<div class="spoiler" onclick="this.classList.toggle('show')">6495685019</div>
+<div class="spoiler" onclick="this.classList.toggle('show')">OPay</div>
+<div class="spoiler" onclick="this.classList.toggle('show')">ANOINTED IFECHIDERE ACHILEFU</div>
+<input id="username" placeholder="Your Telegram username e.g. @yourname">
+<button class="btn" style="width:100%" onclick="sendReceipt()">I Have Paid, Send Receipt</button>
+<br><br><button class="btn" style="width:100%;background:#334155" onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script>
+let selected="";
+function chooseBot(name){selected=name;document.getElementById("botName").innerText=name;document.getElementById("modal").style.display="flex"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function sendReceipt(){
+ let u=document.getElementById("username").value||"no username";
+ let msg=encodeURIComponent("Hello ANOINTEDHUB, I paid ₦5,000 for BOTNEST: "+selected+". My Telegram: "+u+". I wan send receipt.");
+ window.open("https://t.me/anointedhubbot?text="+msg,"_blank");
+}
+</script>
+</body>
+</html>
