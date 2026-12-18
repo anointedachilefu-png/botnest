@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BotNest Dashboard — Connect Your Bot</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0b1220;--muted:#667085;--line:#e6e8ee;--blue:#229ed9;--blue2:#175cd3;--bg:#f7f8fa;--card:#fff}
+body.dark{--ink:#f2f4f7;--muted:#98a2b3;--line:#263241;--bg:#0b1220;--card:#111c2a}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}.wrap{max-width:1040px;margin:auto;padding:0 22px}svg{display:block}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:20}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0}
+.logo{font-size:21px;font-weight:900}.logo i{font-style:normal;color:var(--blue)}
+.links{display:flex;gap:20px;align-items:center;font-weight:700;color:var(--muted);font-size:15px;flex-wrap:wrap}
+.icon-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+main{padding:50px 0 80px}
+h1{font-size:40px;margin:0 0 10px}.sub{color:var(--muted);font-size:17px;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel h2{font-size:21px;margin:0 0 6px}.panel p{color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:14px;font-weight:700;margin:18px 0 8px}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.hint{font-size:13px;color:var(--muted);margin-top:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:1px solid var(--blue);padding:13px 20px;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px;width:100%;margin-top:22px}
+.btn.white{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.danger{background:#fff1f3;color:#c01048;border-color:#fecdd6}
+body.dark .btn.danger{background:#2a1218}
+.status{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.status .icon{width:42px;height:42px;border-radius:12px;background:#eaf6fd;color:var(--blue2);display:flex;align-items:center;justify-content:center;flex:none}
+body.dark .status .icon{background:#17324a;color:#7dd3fc}
+.status b{display:block}.status span{color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;background:#fff4e5;color:#b54708}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;margin:16px 0;color:var(--muted)}
+.num{width:28px;height:28px;border-radius:50%;background:#eaf6fd;color:var(--blue2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}
+code{background:var(--bg);border:1px solid var(--line);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.saved{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.line span{color:var(--muted)}.line b{text-align:right;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0b1220;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;display:none;z-index:50;max-width:92vw;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3v3M5 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 13h.01M15 13h.01M9.5 17h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m11 12 9-9m-4 4 3 3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2 2 4-4"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+<a class="logo" href="index.html">Bot<i>Nest</i></a>
+<div class="links">
+<a href="index.html">Home</a>
+<a href="index.html#bots">Bots</a>
+<a href="https://t.me/anointedhubbot" target="_blank">Support</a>
+<button class="icon-btn" id="themeBtn" type="button"><svg width="20" height="20"><use href="#i-moon"/></svg></button>
+</div></div></header>
+
+<main class="wrap">
+<h1>Connect your bot</h1>
+<p class="sub">Pay first, get your activation code from support, then connect your bot here.</p>
+
+<div class="grid">
+<div class="panel">
+<h2>Bot details</h2>
+<p>Use the exact username and token from BotFather.</p>
+
+<label>Activation code</label>
+<input id="activationCode" placeholder="Enter code from support">
+<div class="hint">No code yet? Pay on the home page and send receipt to @anointedhubbot.</div>
+
+<label>Choose bot type</label>
+<select id="botType">
+<option>TikTok downloader bot</option>
+<option>Anonymous message bot</option>
+<option>Premium and Stars shop bot</option>
+</select>
+
+<label>Your Telegram username</label>
+<input id="ownerUsername" placeholder="e.g. @yourusername">
+
+<label>Your bot username</label>
+<input id="botUsername" placeholder="e.g. @yourbot">
+<div class="hint">The username must end with bot.</div>
+
+<label>Bot token from BotFather</label>
+<input id="botToken" type="password" placeholder="Paste token here" autocomplete="off">
+<div class="hint">Keep your token private. Do not post it anywhere public.</div>
+
+<button class="btn" id="saveBtn" type="button"><svg width="17" height="17"><use href="#i-check"/></svg> Save and prepare request</button>
+<button class="btn white" id="showTokenBtn" type="button">Show token</button>
+
+<div class="saved" id="savedBox">
+<div class="line"><span>Bot type</span><b id="savedType"></b></div>
+<div class="line"><span>Owner</span><b id="savedOwner"></b></div>
+<div class="line"><span>Bot</span><b id="savedBot"></b></div>
+<div class="line"><span>Status</span><b><span class="badge">Waiting activation</span></b></div>
+<button class="btn" id="sendBtn" type="button"><svg width="16" height="16"><use href="#i-send"/></svg> Send request to support</button>
+<button class="btn danger" id="clearBtn" type="button">Remove saved bot</button>
+</div>
+</div>
+
+<div>
+<div class="panel" style="margin-bottom:18px">
+<h2>Status</h2>
+<p>Your connection progress.</p>
+<div class="status"><div class="icon"><svg width="21" height="21"><use href="#i-shield"/></svg></div>
+<div><b>Payment</b><span id="statusPayment">Waiting for activation code</span></div></div>
+<div class="status"><div class="icon"><svg width="21" height="21"><use href="#i-bot"/></svg></div>
+<div><b>Bot details</b><span id="statusDetails">Not saved yet</span></div></div>
+<div class="status"><div class="icon"><svg width="21" height="21"><use href="#i-key"/></svg></div>
+<div><b>Token</b><span id="statusToken">Not entered yet</span></div></div>
+</div>
+
+<div class="panel">
+<h2>How to get your token</h2>
+<p>Follow these steps on Telegram.</p>
+<ul class="steps">
+<li><span class="num">1</span><span>Open <a href="https://t.me/BotFather" target="_blank"><b>@BotFather</b></a></span></li>
+<li><span class="num">2</span><span>Send <code>/newbot</code></span></li>
+<li><span class="num">3</span><span>Choose your bot name</span></li>
+<li><span class="num">4</span><span>Choose a username ending with <code>bot</code></span></li>
+<li><span class="num">5</span><span>Copy the token BotFather gives you</span></li>
+<li><span class="num">6</span><span>Paste it on this page and save</span></li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+
+<footer><div class="wrap foot"><div>BotNest by AnointedHub</div><div>Support: <a href="https://t.me/anointedhubbot">@anointedhubbot</a></div></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+function byId(id){return document.getElementById(id)}
+function icon(name,size){return [STRIPPED 14 bytes]+size+'" height="'+size+'"><use href="#i-'+name+'"/></svg>'}
+byId("themeBtn").onclick=function(){
+ document.body.classList.toggle("dark");
+ this.innerHTML=icon(document.body.classList.contains("dark")?"sun":"moon",20);
+};
+function toast(text){
+ var e=byId("toast");e.textContent=text;e.style.display="block";
+ setTimeout(function(){e.style.display="none"},2400);
+}
+function cleanUsername(value){
+ value=value.trim();
+ if(value&&value.charAt(0)!=="@")value="@"+value;
+ return value;
+}
+function showSaved(data){
+ if(!data)return;
+ byId("activationCode").value=data.code||"";
+ byId("botType").value=data.type;
+ byId("ownerUsername").value=data.owner;
+ byId("botUsername").value=data.bot;
+ byId("botToken").value=data.token;
+ byId("savedType").textContent=data.type;
+ byId("savedOwner").textContent=data.owner;
+ byId("savedBot").textContent=data.bot;
+ byId("savedBox").style.display="block";
+ byId("statusPayment").textContent="Activation code entered";
+ byId("statusDetails").textContent="Saved for "+data.bot;
+ byId("statusToken").textContent="Token saved on this device";
+}
+try{showSaved(JSON.parse(localStorage.getItem("botnest-bot")||"null"))}catch(e){}
+
+byId("saveBtn").onclick=function(){
+ var data={
+  code:byId("activationCode").value.trim().toUpperCase(),
+  type:byId("botType").value,
+  owner:cleanUsername(byId("ownerUsername").value),
+  bot:cleanUsername(byId("botUsername").value),
+  token:byId("botToken").value.trim()
+ };
+ if(!data.code){toast("Enter activation code from support first");return}
+ if(!data.owner){toast("Enter your Telegram username");return}
+ if(data.bot.toLowerCase().slice(-3)!=="bot"){toast("Bot username must end with bot");return}
+ if(data.token.length<20||data.token.indexOf(":")===-1){toast("Paste a correct BotFather token");return}
+ localStorage.setItem("botnest-bot",JSON.stringify(data));
+ showSaved(data);
+ toast("Bot details saved");
+};
+
+byId("showTokenBtn").onclick=function(){
+ var input=byId("botToken");
+ var showing=input.type==="text";
+ input.type=showing?"password":"text";
+ this.textContent=showing?"Show token":"Hide token";
+};
+
+byId("sendBtn").onclick=function(){
+ var data=null;
+ try{data=JSON.parse(localStorage.getItem("botnest-bot")||"null")}catch(e){}
+ if(!data){toast("Save your bot details first");return}
+ var msg=encodeURIComponent(
+  "Hello, I want to activate my BotNest bot.\n"+
+  "Activation code: "+data.code+"\n"+
+  "Bot type: "+data.type+"\n"+
+  "My username: "+data.owner+"\n"+
+  "Bot username: "+data.bot+"\n"+
+  "I have paid and saved my token on the dashboard. Please activate my bot."
+ );
+ window.open("https://t.me/anointedhubbot?text="+msg,"_blank");
+};
+
+byId("clearBtn").onclick=function(){
+ localStorage.removeItem("botnest-bot");
+ byId("savedBox").style.display="none";
+ byId("activationCode").value="";
+ byId("ownerUsername").value="";
+ byId("botUsername").value="";
+ byId("botToken").value="";
+ byId("statusPayment").textContent="Waiting for activation code";
+ byId("statusDetails").textContent="Not saved yet";
+ byId("statusToken").textContent="Not entered yet";
+ toast("Saved bot removed");
+};
+</script>
+</body>
+</html>
